@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hle-category-dashboards"
+version = "1.0.0"
+description = "Interactive dashboards for Humanity's Last Exam dataset analysis by category"
+authors = [
+    {name = "HLE Analytics Team"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Scientific/Engineering :: Information Analysis"
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pandas>=2.0.0",
+    "plotly>=5.15.0",
+    "dash>=2.14.0",
+    "pathlib>=1.0.1",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950"
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/hle-category-dashboards"
+Repository = "https://github.com/your-username/hle-category-dashboards"
+Issues = "https://github.com/your-username/hle-category-dashboards/issues"
+
+[project.scripts]
+hle-launch-all = "scripts.launch_all_dashboards:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dashboards*", "scripts*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true

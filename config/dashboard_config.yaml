@@ -1,0 +1,89 @@
+# HLE Category Dashboard Configuration
+
+dashboards:
+  math:
+    name: "Math"
+    file: "dashboard_math.py"
+    port: 8058
+    url: "http://127.0.0.1:8058/"
+    category: "Math"
+    description: "数学分野の問題分析"
+    emoji: "📊"
+    
+  biology_medicine:
+    name: "Biology/Medicine"
+    file: "dashboard_biology_medicine.py"
+    port: 8051
+    url: "http://127.0.0.1:8051/"
+    category: "Biology/Medicine"
+    description: "生物学・医学分野の問題分析"
+    emoji: "🧬"
+    
+  chemistry:
+    name: "Chemistry"
+    file: "dashboard_chemistry.py"
+    port: 8052
+    url: "http://127.0.0.1:8052/"
+    category: "Chemistry"
+    description: "化学分野の問題分析"
+    emoji: "🧪"
+    
+  computer_science_ai:
+    name: "Computer Science/AI"
+    file: "dashboard_computer_science_ai.py"
+    port: 8053
+    url: "http://127.0.0.1:8053/"
+    category: "Computer Science/AI"
+    description: "コンピュータサイエンス・AI分野"
+    emoji: "💻"
+    
+  engineering:
+    name: "Engineering"
+    file: "dashboard_engineering.py"
+    port: 8054
+    url: "http://127.0.0.1:8054/"
+    category: "Engineering"
+    description: "工学分野の問題分析"
+    emoji: "⚙️"
+    
+  humanities_social_science:
+    name: "Humanities/Social Science"
+    file: "dashboard_humanities_social_science.py"
+    port: 8055
+    url: "http://127.0.0.1:8055/"
+    category: "Humanities/Social Science"
+    description: "人文・社会科学分野"
+    emoji: "📚"
+    
+  other:
+    name: "Other"
+    file: "dashboard_other.py"
+    port: 8056
+    url: "http://127.0.0.1:8056/"
+    category: "Other"
+    description: "その他分野の問題分析"
+    emoji: "🔧"
+    
+  physics:
+    name: "Physics"
+    file: "dashboard_physics.py"
+    port: 8057
+    url: "http://127.0.0.1:8057/"
+    category: "Physics"
+    description: "物理学分野の問題分析"
+    emoji: "⚛️"
+
+# General settings
+settings:
+  data_file: "data/hle_text_only_with_serial&difficalty.csv"
+  debug_mode: true
+  browser_auto_open: true
+  startup_delay: 1  # seconds between dashboard startups
+  browser_open_delay: 5  # seconds to wait before opening browsers
+
+# Visualization settings
+visualization:
+  difficulty_order: ["Easy", "Medium", "Hard", "Very Hard"]
+  theme: "plotly_white"
+  transition_duration: 500
+  bubble_size_max: 60
