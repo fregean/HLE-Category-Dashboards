@@ -26,7 +26,7 @@
 ### 前提条件
 
 - Python 3.8+
-- パッケージマネージャー：**pip**（推奨）または**Rye**
+- パッケージマネージャー：**pip**または**Rye**
 
 ### インストール
 
@@ -38,19 +38,19 @@
 
 2. **依存関係をインストール**
 
-   **オプションA：pipを使用（推奨）**
+   **オプションA：pipを使用**
    ```bash
    pip install -r requirements.txt
    ```
 
    **オプションB：Ryeを使用**
    ```bash
-   rye sync
+   rye add $(cat requirements.txt)
    ```
 
 ### 使用方法
 
-#### オプション1：全ダッシュボードを起動（推奨）
+#### オプション1：全ダッシュボードを起動
 
 **Python Launcher:**
 ```bash
@@ -64,9 +64,6 @@ bash scripts/launch_all_dashboards.sh
 
 #### オプション2：個別ダッシュボード
 ```bash
-# Math dashboard
-python dashboards/dashboard_math.py
-
 # Biology/Medicine dashboard  
 python dashboards/dashboard_biology_medicine.py
 
@@ -129,9 +126,9 @@ hle-category-dashboards/
 
 ## 🔧 設定
 
-すべてのダッシュボード設定は`config/dashboard_config.yaml`で管理されています。この集中設定は、すべてのダッシュボードとランチャースクリプトに自動的に適用されます。
+すべてのダッシュボード設定は`config/dashboard_config.yaml`で管理されています。
 
-### 完全な設定例
+### 設定例
 
 ```yaml
 # ダッシュボード定義
@@ -172,14 +169,6 @@ visualization:
   bubble_size_max: 60
 ```
 
-### 設定機能
-
-- **🔄 動的読み込み**：すべてのダッシュボードが設定ファイルから自動的に読み込み
-- **🎯 集中管理**：ポート、URL、設定を一箇所で変更
-- **⚙️ ランタイム設定**：起動遅延とブラウザ動作をカスタマイズ
-- **🎨 可視化制御**：テーマとアニメーション設定
-- **📁 パス管理**：データファイルの場所を設定可能
-
 ## 📊 データ構造
 
 データセット（`data/hle_text_only_with_serial&difficalty.csv`）には以下が含まれています：
@@ -198,94 +187,4 @@ visualization:
 - **len_rationale**：rationale文字数
 - **len_question**：質問文字数
 
-## 🎨 カスタマイズ
-
-### 新しいカテゴリの追加
-
-1. 既存のテンプレートを使用して`dashboards/`に新しいダッシュボードファイルを作成
-2. `config/dashboard_config.yaml`にエントリを追加：
-   ```yaml
-   dashboards:
-     new_category:
-       name: "New Category"
-       file: "dashboard_new_category.py"
-       port: 8059
-       url: "http://127.0.0.1:8059/"
-       category: "New Category"
-       description: "説明をここに"
-       emoji: "📋"
-   ```
-3. **ランチャースクリプトの修正は不要** - 新しいダッシュボードを自動的に検出します！
-
-### スタイリング
-
-各ダッシュボードファイルの`SIDEBAR_STYLE`と`CONTENT_STYLE`変数を変更することで、ダッシュボードスタイルをカスタマイズできます。
-
-## 🛠️ 開発
-
-### テストの実行
-
-**pipを使用：**
-```bash
-# 開発依存関係をインストール
-pip install -e .[dev]
-
-# テストを実行
-pytest tests/
-```
-
-**Ryeを使用：**
-```bash
-# 開発依存関係を含めてインストール
-rye sync
-
-# テストを実行
-rye run pytest tests/
-```
-
-### コードフォーマット
-
-**pipを使用：**
-```bash
-black dashboards/ scripts/
-```
-
-**Ryeを使用：**
-```bash
-rye run black dashboards/ scripts/
-```
-
-## 📝 ライセンス
-
-このプロジェクトはMITライセンスの下でライセンスされています。詳細は[LICENSE](LICENSE)ファイルをご覧ください。
-
-## 🤝 コントリビューション
-
-1. リポジトリをフォーク
-2. 機能ブランチを作成（`git checkout -b feature/amazing-feature`）
-3. 変更をコミット（`git commit -m 'Add amazing feature'`）
-4. ブランチにプッシュ（`git push origin feature/amazing-feature`）
-5. プルリクエストを開く
-
-## 📧 お問い合わせ
-
-- **プロジェクトメンテナー**：HLE Analytics Team
-- **問題報告**：[GitHub Issues](https://github.com/your-username/hle-category-dashboards/issues)
-
-## 🙏 謝辞
-
-- **HLEデータセット**：Humanity's Last Exam研究チーム
-- **Dashフレームワーク**：優れた可視化フレームワークを提供するPlotlyチーム
-- **コントリビューター**：このプロジェクトの構築と改善に協力していただいたすべてのコントリビューター
-
-## 📸 スクリーンショット
-
-### Math Dashboard
-![Math Dashboard](docs/screenshots/dashboard_math.png)
-
-### Biology/Medicine Dashboard  
-![Biology Dashboard](docs/screenshots/dashboard_biology.png)
-
 ---
-
-**楽しい分析を！ 🎉**
