@@ -1,6 +1,6 @@
 # 🎯 HLE カテゴリダッシュボード
 
-学術カテゴリ別に**Humanity's Last Exam (HLE)**データセットを分析するためのインタラクティブダッシュボード群です。
+学術カテゴリ別に **Humanity's Last Exam (HLE)** データセットを分析するためのインタラクティブダッシュボード群です。
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![Dash](https://img.shields.io/badge/dash-2.14+-green.svg)
@@ -92,10 +92,10 @@ python dashboards/dashboard_[category].py
 
 ```
 hle-category-dashboards/
-├── README.md                           # このファイル
-├── requirements.txt                    # Python依存関係 (pip)
-├── pyproject.toml                     # プロジェクト設定 (Rye)
-├── .gitignore                         # Git除外ルール
+├── README.md                          
+├── requirements.txt                   
+├── pyproject.toml                     
+├── .gitignore                         
 ├── 
 ├── data/
 │   └── hle_text_only_with_serial&difficalty.csv  # HLEデータセット
